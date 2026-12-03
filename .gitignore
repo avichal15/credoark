@@ -1,0 +1,21 @@
+# Python caches and environments
+__pycache__/
+*.py[cod]
+*$py.class
+.ruff_cache/
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+
+# Node / Vite / TypeScript build artifacts
+website/node_modules/
+website/dist/
+website/*.tsbuildinfo
+
+# Environment and temporary scratch outputs
+.env
+.env.*
+*.log
+scratch/
+scripts/tmp_*.json
