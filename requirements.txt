@@ -1,0 +1,4 @@
+scrapling>=0.5
+beautifulsoup4>=4.12.2
+dnspython>=2.8.0
+openpyxl>=3.1.5
