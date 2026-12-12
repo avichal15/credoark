@@ -1,0 +1,332 @@
+/* =========================================================================
+   CREDOARK PARTNER & VENTURE ECOSYSTEM CATALOG (DOZFX MONOCHROME MATRIX)
+   Decoupled from sections.css; >=14px typography floor, 2-col mobile grid,
+   and 60ms staggered reveal wave with pointer-fine hover luminosity.
+   ========================================================================= */
+
+section.clients-dozfx-section.clients-averlo-showcase {
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(
+    780px circle at 50% 42%,
+    rgba(12, 34, 30, 0.36),
+    rgba(2, 6, 6, 0.74) 72%
+  );
+  color: var(--color-porcelain);
+  padding-top: calc(var(--header-height) + clamp(1.25rem, 3vh, 2.5rem));
+  padding-bottom: clamp(2.5rem, 5vh, 4.5rem);
+  border-top: 0;
+}
+
+section.clients-dozfx-section .clients-section-top-rule {
+  margin-bottom: clamp(1.75rem, 3.5vh, 3rem);
+}
+
+section.clients-dozfx-section .clients-dozfx-header-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1rem, 2vh, 1.75rem);
+}
+
+section.clients-dozfx-section .clients-dozfx-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  gap: 1.25rem;
+}
+
+section.clients-dozfx-section .clients-headline-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+section.clients-dozfx-section .clients-monumental-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.125rem, 4vw, 3.5rem);
+  font-weight: 600;
+  line-height: 0.96;
+  letter-spacing: -0.02em;
+  text-transform: none;
+  color: var(--color-porcelain);
+}
+
+section.clients-dozfx-section .clients-head-rule {
+  margin-top: 0.15rem;
+}
+
+section.clients-dozfx-section .clients-spotlight-grid--24 {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1px;
+  padding: 1px;
+  border-radius: 18px;
+  background: rgba(197, 213, 181, 0.16);
+  overflow: hidden;
+  box-shadow: inset 0 1px 0 rgba(241, 237, 228, 0.08);
+}
+
+section.clients-dozfx-section .clients-spotlight-grid.is-lit::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  section.clients-dozfx-section .clients-spotlight-grid.is-lit::before {
+    opacity: 1;
+    background: radial-gradient(
+      460px circle at var(--spot-x, 50%) var(--spot-y, 45%),
+      rgba(217, 121, 88, 0.72),
+      rgba(197, 213, 181, 0.22) 38%,
+      transparent 68%
+    );
+  }
+}
+
+section.clients-dozfx-section .client-dozfx-cell {
+  position: relative;
+  z-index: 1;
+  background: rgba(4, 10, 9, 0.97);
+  padding: clamp(1.15rem, 2.1vh, 1.65rem) clamp(0.5rem, 0.75vw, 0.8rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: clamp(0.85rem, 1.5vh, 1.15rem);
+  min-height: clamp(126px, 16vh, 148px);
+  cursor: default;
+  user-select: none;
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  transition:
+    opacity 520ms var(--ease-editorial) calc(var(--cell-wave-desktop, 0) * 60ms),
+    transform 520ms var(--ease-editorial) calc(var(--cell-wave-desktop, 0) * 60ms),
+    background-color var(--m-ui);
+}
+
+section.clients-dozfx-section .clients-spotlight-grid.is-revealed .client-dozfx-cell {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+section.clients-dozfx-section .client-dozfx-logo-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 38px;
+  padding-inline: 0.25rem;
+  pointer-events: none;
+}
+
+section.clients-dozfx-section .client-dozfx-logo-img {
+  max-width: min(100%, 96px);
+  max-height: 34px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  opacity: 0.92;
+  filter: brightness(1.06) contrast(1.08);
+  pointer-events: none;
+  transition:
+    transform 280ms var(--ease-editorial),
+    opacity 220ms var(--ease-ui),
+    filter 220ms var(--ease-ui);
+}
+
+section.clients-dozfx-section .client-dozfx-svg {
+  width: 58px;
+  height: 36px;
+  color: var(--color-porcelain);
+  opacity: 0.9;
+  pointer-events: none;
+  transition:
+    transform 280ms var(--ease-editorial),
+    opacity 220ms var(--ease-ui),
+    filter 220ms var(--ease-ui);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  section.clients-dozfx-section .client-dozfx-cell:hover {
+    background: rgba(11, 28, 26, 0.98);
+  }
+
+  section.clients-dozfx-section .client-dozfx-cell:hover .client-dozfx-logo-img,
+  section.clients-dozfx-section .client-dozfx-cell:hover .client-dozfx-svg {
+    transform: scale(1.055);
+    opacity: 1;
+    filter: brightness(1.16) contrast(1.08) drop-shadow(0 0 14px rgba(217, 121, 88, 0.24));
+  }
+}
+
+section.clients-dozfx-section .client-dozfx-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  min-width: 0;
+  width: 100%;
+  pointer-events: none;
+}
+
+section.clients-dozfx-section .client-dozfx-name {
+  font-family: var(--font-ui);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.005em;
+  color: rgba(241, 237, 228, 0.94);
+  line-height: 1.28;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+/* Sector / engagement caption under every cell name — calm muted porcelain, never ember. */
+section.clients-dozfx-section .client-dozfx-work {
+  font-family: var(--font-ui);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  color: rgba(241, 237, 228, 0.62);
+  max-width: 100%;
+  overflow-wrap: break-word;
+  word-break: normal;
+  transition: color var(--m-ui);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  section.clients-dozfx-section .client-dozfx-cell:hover .client-dozfx-work {
+    color: rgba(241, 237, 228, 0.8);
+  }
+}
+
+@media (min-width: 1280px) {
+  section.clients-dozfx-section .client-dozfx-cell {
+    padding: clamp(0.9rem, 1.5vh, 1.25rem) 0.75rem;
+  }
+
+  section.clients-dozfx-section .client-dozfx-logo-stage {
+    height: 40px;
+  }
+
+  section.clients-dozfx-section .client-dozfx-logo-img {
+    max-width: min(100%, 108px);
+    max-height: 36px;
+  }
+
+  section.clients-dozfx-section .client-dozfx-svg {
+    width: 62px;
+    height: 38px;
+  }
+}
+
+@media (max-width: 1023px) {
+  section.clients-dozfx-section .clients-spotlight-grid--24 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  section.clients-dozfx-section .client-dozfx-cell {
+    padding: clamp(0.9rem, 1.5vh, 1.2rem) 0.75rem;
+    transition-delay: calc(var(--cell-wave-tablet, 0) * 55ms),
+      calc(var(--cell-wave-tablet, 0) * 55ms),
+      0ms;
+  }
+
+  section.clients-dozfx-section .client-dozfx-logo-stage {
+    height: 40px;
+  }
+
+  section.clients-dozfx-section .client-dozfx-logo-img {
+    max-width: min(100%, 112px);
+    max-height: 36px;
+  }
+
+  section.clients-dozfx-section .client-dozfx-svg {
+    width: 64px;
+    height: 40px;
+  }
+
+  section.clients-dozfx-section .client-dozfx-name {
+    font-size: 0.9375rem;
+  }
+
+  section.clients-dozfx-section .client-dozfx-work {
+    font-size: 0.6875rem;
+  }
+
+  section.clients-dozfx-section .client-dozfx-cell {
+    min-height: 136px;
+  }
+}
+
+@media (max-width: 767px) {
+  section.clients-dozfx-section.clients-averlo-showcase {
+    padding-top: calc(var(--header-height) + 1.5rem);
+    padding-bottom: 2.75rem;
+  }
+
+  section.clients-dozfx-section .clients-spotlight-grid--24 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-radius: 14px;
+  }
+
+  section.clients-dozfx-section .client-dozfx-cell {
+    min-height: 128px;
+    padding: 1.1rem 0.6rem;
+    gap: 0.6rem;
+    transition-delay: calc(var(--cell-wave-mobile, 0) * 55ms),
+      calc(var(--cell-wave-mobile, 0) * 55ms),
+      0ms;
+  }
+
+  section.clients-dozfx-section .client-dozfx-name {
+    font-size: 0.8125rem;
+    line-height: 1.24;
+  }
+}
+
+@media (max-width: 359px) {
+  section.clients-dozfx-section .clients-spotlight-grid--24 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  section.clients-dozfx-section .client-dozfx-cell {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: left;
+    min-height: 78px;
+    gap: 0.9rem;
+    padding: 0.95rem 1rem;
+  }
+
+  section.clients-dozfx-section .client-dozfx-logo-stage {
+    width: 78px;
+    flex-shrink: 0;
+    justify-content: flex-start;
+    padding-inline: 0;
+  }
+
+  section.clients-dozfx-section .client-dozfx-meta {
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  section.clients-dozfx-section .client-dozfx-cell,
+  section.clients-dozfx-section .client-dozfx-logo-img,
+  section.clients-dozfx-section .client-dozfx-svg {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
